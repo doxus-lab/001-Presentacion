@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOXUS | Qué hacemos y cómo lo hacemos</title>
+<meta name="description" content="DOXUS · Consultoría legal fiduciaria, corporativa inmobiliaria y de gobernanza patrimonial. Qué hacemos y cómo lo hacemos.">
+<meta property="og:title" content="DOXUS | Qué hacemos y cómo lo hacemos">
+<meta property="og:description" content="Consultoría legal fiduciaria, corporativa inmobiliaria y de gobernanza patrimonial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#262a36; --blue-d:#1a1d26; --yellow:#ffbc06; --yellow-d:#e5a800;
+    --bg:#ffffff; --gray:#f8f9fa; --border:#e9ecef;
+    --text:#1f2937; --muted:#6b7280; --muted-d:#9ca3af;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+    --ease:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#11131a;overflow:hidden}
+  body{font-family:var(--sans);color:var(--text);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--yellow);color:#000}
+
+  /* ---------- Stage: lienzo fijo 1280x720 escalado ---------- */
+  #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex-shrink:0;
+         box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+  .slide{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;
+         transition:opacity .55s var(--ease),visibility .55s;padding:64px 80px 72px}
+  .slide.active{opacity:1;visibility:visible}
+  .slide .in{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .slide.active .in{opacity:1;transform:none}
+  .slide.active .in:nth-child(2){transition-delay:.08s}
+  .slide.active .in:nth-child(3){transition-delay:.16s}
+  .slide.active .in:nth-child(4){transition-delay:.24s}
+  .slide.active .in:nth-child(5){transition-delay:.32s}
+  .slide.active .in:nth-child(6){transition-delay:.40s}
+
+  .dark{background:var(--blue);color:#fff}
+  .dark.grid-bg{background-image:linear-gradient(to right,rgba(255,255,255,.04) 1px,transparent 1px),
+     linear-gradient(to bottom,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px}
+  .light{background:var(--bg)}
+  .soft{background:var(--gray)}
+
+  /* ---------- Tipografía ---------- */
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;
+           letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+  .eyebrow::before{content:"";width:8px;height:8px;background:var(--yellow)}
+  .dark .eyebrow{color:var(--yellow)}
+  .dark .eyebrow::before{width:24px;height:2px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--blue);letter-spacing:-.01em}
+  .dark h1,.dark h2,.dark h3{color:#fff}
+  h1{font-size:64px;line-height:1.06;font-weight:500}
+  h2{font-size:46px;line-height:1.1}
+  h3{font-size:24px;line-height:1.2}
+  .lead{font-size:19px;line-height:1.6;color:var(--muted);font-weight:300;max-width:760px}
+  .dark .lead{color:var(--muted-d)}
+  .hl{color:var(--yellow)}
+  .light .hl,.soft .hl{color:var(--blue);background:linear-gradient(transparent 62%,rgba(255,188,6,.45) 62%)}
+  p{line-height:1.55}
+
+  /* ---------- Componentes ---------- */
+  .row{display:grid;gap:18px}
+  .c2{grid-template-columns:repeat(2,1fr)} .c3{grid-template-columns:repeat(3,1fr)}
+  .c4{grid-template-columns:repeat(4,1fr)} .c5{grid-template-columns:repeat(5,1fr)}
+  .card{background:var(--gray);border:1px solid var(--border);border-radius:10px;padding:22px 22px 24px}
+  .soft .card{background:#fff}
+  .dark .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+  .card .bar{display:block;width:22px;height:2px;background:var(--yellow);margin-bottom:14px}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{font-size:15.5px;color:var(--muted)}
+  .dark .card p{color:var(--muted-d)}
+  .num{font-family:var(--serif);font-weight:600;font-size:15px;color:var(--blue);background:#fff;
+       border:1px solid var(--border);border-radius:5px;padding:3px 9px;display:inline-block;margin-bottom:12px}
+  .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+       padding:4px 10px;border-radius:4px;background:var(--blue);color:var(--yellow)}
+  .footer-mark{position:absolute;left:80px;bottom:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-d)}
+  .footer-mark b{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--blue);font-weight:600;margin-right:10px}
+  .dark .footer-mark b{color:#fff}
+
+  /* Logo con fallback */
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand img{height:96px;width:auto;margin-left:-14px}
+  .brand .fb{display:none;align-items:center;gap:14px}
+  .brand .d{width:44px;height:44px;border-radius:6px;background:var(--yellow);color:#000;font-family:var(--serif);
+            font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+  .brand .w{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.14em;color:#fff;line-height:1}
+  .brand .s{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-d);margin-top:5px}
+
+  /* ---------- Controles ---------- */
+  #progress{position:fixed;left:0;top:0;height:3px;background:var(--yellow);transition:width .5s var(--ease);z-index:10}
+  #controls{position:fixed;right:22px;bottom:18px;display:flex;align-items:center;gap:8px;z-index:10;
+            font-size:12px;color:#cbd5e1;font-family:var(--sans)}
+  #controls button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+            background:rgba(38,42,54,.85);color:#fff;cursor:pointer;font-size:15px;transition:border-color .2s,color .2s}
+  #controls button:hover{border-color:var(--yellow);color:var(--yellow)}
+  #counter{min-width:64px;text-align:center;letter-spacing:.08em;background:rgba(38,42,54,.85);border:1px solid rgba(255,255,255,.2);border-radius:17px;padding:8px 10px}
+
+  /* ---------- Impresión / PDF ---------- */
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{overflow:visible;background:#fff;height:auto}
+    #viewport{position:static;display:block}
+    #stage{transform:none!important;width:auto;height:auto;box-shadow:none}
+    .slide{position:relative;opacity:1;visibility:visible;width:1280px;height:720px;page-break-after:always;break-after:page}
+    .slide .in{opacity:1;transform:none}
+    #progress,#controls{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 · PORTADA -->
+<section class="slide dark grid-bg" data-title="Portada">
+  <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%">
+    <div class="brand in">
+      <img src="logo-doxus-blanco.png" alt="DOXUS" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="fb"><span class="d">D</span><div><div class="w">DOXUS</div><div class="s">Consultoría Fiduciaria &amp; Corporativa</div></div></div>
+    </div>
+    <div>
+      <div class="eyebrow in">Estudio Legal · Guadalajara, Jalisco</div>
+      <h1 class="in" style="max-width:980px">Criterio bancario para que su operación inmobiliaria y fiduciaria <span class="hl">avance sin obstáculos</span>.</h1>
+      <p class="lead in" style="margin-top:26px">Qué hacemos, para quién y cómo lo hacemos.</p>
+    </div>
+    <div class="in" style="display:flex;gap:36px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:13px;letter-spacing:.04em">
+      <span>● &nbsp;Dictámenes de viabilidad</span><span>● &nbsp;Estructuración fiduciaria</span><span>● &nbsp;Gobernanza y discreción patrimonial lícita</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · EL PROBLEMA -->
+<section class="slide light" data-title="El problema">
+  <div class="eyebrow in">El punto de partida</div>
+  <h2 class="in" style="max-width:900px">Los proyectos no suelen fallar por falta de capital, sino por <span class="hl">documentos que no pasan</span> la revisión.</h2>
+  <div class="row c4 in" style="margin-top:46px">
+    <div class="card"><span class="bar"></span><h3>Rechazos fiduciarios</h3><p>Contratos que el banco devuelve una y otra vez por no ajustarse a sus criterios de dictaminación y PLD.</p></div>
+    <div class="card"><span class="bar"></span><h3>Contratos de obra ambiguos</h3><p>Alcances, pagos por avance y penalizaciones poco claros que terminan en retrasos y conflictos.</p></div>
+    <div class="card"><span class="bar"></span><h3>Aportantes expuestos</h3><p>Dueños de tierra e inversionistas sin garantías claras sobre retornos, fechas y recuperación.</p></div>
+    <div class="card"><span class="bar"></span><h3>Socios sin reglas</h3><p>Decisiones sin un gobierno definido y estrategia patrimonial expuesta innecesariamente.</p></div>
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>02</div>
+</section>
+
+<!-- 3 · QUIÉNES SOMOS -->
+<section class="slide soft" data-title="Quiénes somos">
+  <div style="display:grid;grid-template-columns:5fr 7fr;gap:64px;height:100%;align-items:center">
+    <div>
+      <div class="eyebrow in">Identidad</div>
+      <h2 class="in">Quiénes somos</h2>
+      <p class="lead in" style="margin-top:20px">Una firma boutique de consultoría legal en fideicomisos, derecho corporativo inmobiliario y gobernanza patrimonial.</p>
+    </div>
+    <div>
+      <div class="card in" style="background:var(--blue);border-color:var(--blue);padding:30px 32px">
+        <span class="tag" style="background:var(--yellow);color:#000">Lo que nos distingue</span>
+        <p style="color:#fff;font-size:19px;margin-top:16px;line-height:1.55">Hemos operado fideicomisos <b style="color:var(--yellow)">desde dentro de la banca</b>. Conocemos sus criterios de dictaminación, prevención de lavado (PLD) y comités técnicos.</p>
+      </div>
+      <div class="card in" style="margin-top:18px;border-left:3px solid var(--yellow)">
+        <h3 style="font-size:20px">Para evitar confusiones</h3>
+        <p style="margin-top:6px">DOXUS es una firma de consultoría legal y estructuración. <b style="color:var(--blue)">No somos una institución financiera ni fiduciaria</b>: preparamos y acompañamos sus operaciones ante ellas.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>03</div>
+</section>
+
+<!-- 4 · PROPUESTA DE VALOR -->
+<section class="slide dark" data-title="Propuesta de valor">
+  <div class="eyebrow in">Propuesta de valor</div>
+  <h2 class="in" style="max-width:860px">Cuatro compromisos que guían cada asunto.</h2>
+  <div class="row c4 in" style="margin-top:50px">
+    <div class="card"><span class="num">01</span><h3>Criterio técnico bancario</h3><p>Documentos pensados para cumplir con lo que el banco revisa, y así evitar idas y vueltas.</p></div>
+    <div class="card"><span class="num">02</span><h3>Dictámenes claros</h3><p>Diagnósticos que identifican el riesgo operativo y proponen soluciones prácticas, sin tecnicismos innecesarios.</p></div>
+    <div class="card"><span class="num">03</span><h3>Discreción lícita</h3><p>Estructuras fiduciarias y reglas de gobierno que dan confidencialidad contractual, con estricto apego a la ley.</p></div>
+    <div class="card"><span class="num">04</span><h3>Tiempos y honorarios claros</h3><p>Plazos de entrega comprometidos y honorarios definidos con total claridad desde el diagnóstico inicial.</p></div>
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>04</div>
+</section>
+
+<!-- 5 · A QUIÉN SERVIMOS -->
+<section class="slide light" data-title="A quién servimos">
+  <div class="eyebrow in">Sectores y perfiles</div>
+  <h2 class="in">¿A quién acompañamos?</h2>
+  <p class="lead in" style="margin-top:14px">La asesoría se diseña según el rol y los objetivos de cada participante del proyecto.</p>
+  <div class="row c5 in" style="margin-top:42px">
+    <div class="card"><span class="num">01</span><h3>Desarrolladores inmobiliarios</h3><p>Preventas, liberación ordenada de recursos y coordinación con la fiduciaria.</p></div>
+    <div class="card"><span class="num">02</span><h3>Contratistas y gerencias de obra</h3><p>Alcances, pagos por avance, penalizaciones y entregas bien definidos.</p></div>
+    <div class="card"><span class="num">03</span><h3>Aportantes de tierra y capital</h3><p>Garantías sobre retornos, fechas compromiso y recuperación de activos.</p></div>
+    <div class="card"><span class="num">04</span><h3>Personas en planeación patrimonial</h3><p>Orden sucesorio y continuidad de bienes familiares y empresariales.</p></div>
+    <div class="card"><span class="num">05</span><h3>Socios e inversionistas</h3><p>Gobernanza y discreción patrimonial lícita en sus operaciones.</p></div>
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>05</div>
+</section>
+
+<!-- 6 · QUÉ HACEMOS -->
+<section class="slide soft" data-title="Qué hacemos">
+  <div class="eyebrow in">Qué hacemos</div>
+  <h2 class="in">Áreas de práctica</h2>
+  <div class="row c2 in" style="margin-top:36px">
+    <div class="card" style="border-top:3px solid var(--yellow)"><span class="num">01</span><h3>Dictámenes de viabilidad y riesgo operativo</h3><p>Contratos de obra, gerencia de obra, aportación de tierra y decisiones corporativas, revisados <b>antes</b> de comprometer capital.</p></div>
+    <div class="card"><span class="num">02</span><h3>Estructuración y revisión fiduciaria</h3><p>Fideicomisos inmobiliarios, de administración, garantía y fuente de pago, redactados con criterio bancario para una aprobación ágil.</p></div>
+    <div class="card"><span class="num">03</span><h3>Gobernanza corporativa y discreción patrimonial</h3><p>Reglas de decisión entre socios e inversionistas para dar orden, continuidad y confidencialidad lícita.</p></div>
+    <div class="card"><span class="num">04</span><h3>Planeación patrimonial y activos intangibles</h3><p>Ordenamiento sucesorio y protección de marcas y derechos de autor, coordinados con <b>especialistas aliados</b>.</p></div>
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>06</div>
+</section>
+
+<!-- 7 · CÓMO LO HACEMOS -->
+<section class="slide light" data-title="Cómo lo hacemos">
+  <div class="eyebrow in">Cómo lo hacemos</div>
+  <h2 class="in">Metodología de intervención</h2>
+  <div class="in" style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch;margin-top:50px">
+    <div class="card"><span class="num">01</span><h3>Diagnóstico inicial de riesgos</h3><p>Revisamos los antecedentes y documentos clave, señalamos los puntos críticos y entregamos un dictamen con alternativas viables.</p></div>
+    <div style="display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:26px">→</div>
+    <div class="card"><span class="num">02</span><h3>Diseño y ajuste de contratos</h3><p>Redactamos contratos y fideicomisos sólidos, fáciles de operar y alineados con los criterios de bancos y notarías.</p></div>
+    <div style="display:flex;align-items:center;justify-content:center;color:var(--yellow);font-size:26px">→</div>
+    <div class="card"><span class="num">03</span><h3>Acompañamiento y cierre</h3><p>Le acompañamos en las negociaciones clave y coordinamos con notarías y bancos hasta la firma formal.</p></div>
+  </div>
+  <div class="in" style="margin-top:34px;display:flex;gap:14px;align-items:center;font-size:15px;color:var(--muted)">
+    <span class="tag">Modelo híbrido</span> Reuniones clave con el especialista + seguimiento digital de cada etapa, de forma preventiva y continua.
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>07</div>
+</section>
+
+<!-- 8 · HONORARIOS -->
+<section class="slide dark grid-bg" data-title="Honorarios">
+  <div class="eyebrow in">Estructura de honorarios</div>
+  <h2 class="in" style="max-width:940px">Tres esquemas claros, adaptables al alcance de cada proyecto u operación.</h2>
+  <div class="row c3 in" style="margin-top:46px">
+    <div class="card" style="padding:28px"><span class="num">01</span><h3>Por servicio</h3><p>Cotización cerrada por entregable específico: dictamen, contrato o estructuración fiduciaria.</p></div>
+    <div class="card" style="padding:28px;border-color:var(--yellow)"><span class="num">02</span><h3>Tarifa mensual</h3><p>Acompañamiento legal recurrente mediante iguala fija para consultas, revisiones y seguimiento continuo.</p></div>
+    <div class="card" style="padding:28px"><span class="num">03</span><h3>Por hora</h3><p>Atención puntual y sesiones estratégicas facturadas exclusivamente por el tiempo efectivo invertido.</p></div>
+  </div>
+  <div class="in" style="margin-top:34px;display:flex;gap:14px;align-items:center;font-size:15px;color:var(--muted-d)">
+    <span class="tag" style="background:var(--yellow);color:#000">Primer paso</span> Todo inicia con un Dictamen Inicial de Viabilidad y Riesgo Operativo, con honorarios definidos antes de empezar.
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>08</div>
+</section>
+
+<!-- 9 · EQUIPO Y RED -->
+<section class="slide soft" data-title="Equipo y red">
+  <div class="eyebrow in">Cómo operamos</div>
+  <h2 class="in">Un equipo enfocado, respaldado por una red de aliados</h2>
+  <div class="row c2 in" style="margin-top:38px;gap:26px">
+    <div>
+      <h3 style="font-size:20px;margin-bottom:14px;font-family:var(--sans);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px">Equipo interno</h3>
+      <div class="card" style="margin-bottom:12px"><span class="bar"></span><h3>Abogado técnico revisor (senior)</h3><p>Criterio y conocimiento operativo fiduciario adquirido dentro de la banca.</p></div>
+      <div class="card" style="margin-bottom:12px"><span class="bar"></span><h3>Ejecutivo operativo</h3><p>Integración documental y seguimiento de cada asunto.</p></div>
+      <div class="card"><span class="bar"></span><h3>Automatización con IA</h3><p>Generación documental asistida, con revisión de un abogado en cada entregable.</p></div>
+    </div>
+    <div>
+      <h3 style="font-family:var(--sans);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:14px">Red de aliados</h3>
+      <div class="card" style="background:var(--blue);border-color:var(--blue);height:calc(100% - 30px);display:flex;flex-direction:column;justify-content:center;gap:20px">
+        <div style="color:#fff;font-size:17px"><span style="color:var(--yellow)">●</span>&nbsp; Ejecutivos de bancos fiduciarios</div>
+        <div style="color:#fff;font-size:17px"><span style="color:var(--yellow)">●</span>&nbsp; Notarios y corredores públicos</div>
+        <div style="color:#fff;font-size:17px"><span style="color:var(--yellow)">●</span>&nbsp; Especialistas en propiedad intelectual</div>
+        <div style="color:#fff;font-size:17px"><span style="color:var(--yellow)">●</span>&nbsp; Contadores y abogados de áreas afines</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-mark"><b>DOXUS</b>09</div>
+</section>
+
+<!-- 10 · CIERRE -->
+<section class="slide dark grid-bg" data-title="Contacto">
+  <div style="display:flex;flex-direction:column;justify-content:center;height:100%;align-items:flex-start">
+    <div class="eyebrow in">Consulta ejecutiva</div>
+    <h1 class="in" style="max-width:900px;font-size:58px">Tome decisiones patrimoniales e inmobiliarias con <span class="hl">respaldo y claridad</span>.</h1>
+    <div class="in" style="display:flex;gap:16px;margin-top:44px">
+      <a href="https://wa.me/523330114017?text=Hola%20DOXUS%2C%20me%20gustar%C3%ADa%20solicitar%20un%20Dictamen%20Inicial%20de%20Viabilidad." target="_blank" rel="noopener noreferrer"
+         style="background:var(--yellow);color:#000;text-decoration:none;font-weight:600;font-size:15px;padding:16px 28px;border-radius:6px">Solicitar Dictamen Inicial · WhatsApp</a>
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ113P04LYZ0V9OBgsIq4-Z1d_LzQCJlEfIsAq696QmI9awR_w-VnHcPc0hMyebHYG0i4Ugy2tId?gv=true" target="_blank" rel="noopener noreferrer"
+         style="color:#fff;text-decoration:none;font-size:15px;padding:16px 28px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06)">Agendar consulta en calendario</a>
+    </div>
+    <p class="in" style="margin-top:60px;font-size:12px;color:var(--muted-d);max-width:720px;border-left:2px solid var(--yellow);padding-left:14px">
+      Esta presentación tiene fines exclusivamente informativos y no constituye asesoría legal vinculante hasta la formalización del diagnóstico correspondiente. DOXUS no es una institución financiera ni fiduciaria.
+    </p>
+  </div>
+  <img src="logo-coparmex-blanco.png" alt="Empresa Socia COPARMEX Jalisco" style="position:absolute;right:80px;top:56px;height:78px;width:auto" onerror="this.style.display='none'">
+  <div class="footer-mark"><b>DOXUS</b>Guadalajara, Jalisco</div>
+</section>
+
+</div></div>
+
+<div id="controls">
+  <button id="prev" aria-label="Diapositiva anterior">←</button>
+  <span id="counter">1 / 10</span>
+  <button id="next" aria-label="Diapositiva siguiente">→</button>
+  <button id="fs" aria-label="Pantalla completa" title="Pantalla completa (F)">⛶</button>
+</div>
+
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  let i=0;
+
+  function fit(){
+    const s=Math.min(window.innerWidth/1280,window.innerHeight/720);
+    stage.style.transform='scale('+s+')';
+  }
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    counter.textContent=(i+1)+' / '+slides.length;
+    progress.style.width=((i+1)/slides.length*100)+'%';
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  document.getElementById('prev').onclick=()=>go(i-1);
+  document.getElementById('next').onclick=()=>go(i+1);
+  document.getElementById('fs').onclick=()=>{
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+    else{document.exitFullscreen&&document.exitFullscreen();}
+  };
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(slides.length-1);}
+    else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click();}
+  });
+  let x0=null;
+  document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(x0===null)return; const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>45) go(dx<0?i+1:i-1); x0=null;
+  });
+  window.addEventListener('resize',fit);
+  fit();
+  const h=parseInt(location.hash.slice(1),10);
+  go(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
